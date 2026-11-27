@@ -1,0 +1,186 @@
+/* style.css - shared styles for all pages */
+
+/* ===== Colours ===== */
+:root {
+  --green: #1f5c4a;
+  --dark-green: #16453a;
+  --light-green: #e3f0ea;
+  --page: #f3f6f4;
+  --text: #1c2a27;
+  --grey: #5d6b67;
+  --border: #d8dfdb;
+  --amber: #fff1cf;
+  --red: #b3392f;
+}
+
+/* ===== General ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+h1 { font-size: 26px; margin: 0 0 4px 0; }
+h2 { font-size: 18px; margin: 0 0 12px 0; }
+.subtitle { color: var(--grey); margin: 0 0 20px 0; }
+
+/* ===== Navbar ===== */
+.navbar {
+  background: var(--dark-green);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.navbar .brand { font-weight: bold; font-size: 18px; margin-right: auto; }
+.navbar a {
+  color: #d3e6de;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.navbar a:hover, .navbar a.active { background: rgba(255, 255, 255, 0.15); color: white; }
+.navbar .user { font-size: 14px; color: #a8c7bb; margin: 0 8px; }
+
+/* ===== Page layout ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ===== Forms ===== */
+label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 4px 0; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #b8c3bd;
+  border-radius: 6px;
+}
+input:focus, select:focus { outline: 2px solid var(--green); border-color: var(--green); }
+
+button {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--green);
+  color: white;
+}
+button:hover { background: var(--dark-green); }
+form button { width: 100%; margin-top: 20px; }
+
+button.small { padding: 5px 12px; font-size: 13px; }
+button.outline { background: white; color: var(--green); border: 1px solid var(--green); }
+button.outline:hover { background: var(--light-green); }
+button.danger { background: var(--red); }
+
+.error { color: var(--red); font-size: 14px; min-height: 20px; margin: 10px 0 0 0; }
+
+/* ===== Tables ===== */
+.table-box { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--grey); font-weight: 600; }
+tr.overstay td { background: var(--amber); }
+.empty { text-align: center; color: var(--grey); padding: 24px; }
+.phone { color: var(--grey); font-size: 12px; }
+
+/* ===== Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--light-green);
+  color: var(--dark-green);
+}
+.badge.warning { background: #ffdf99; color: #7a5200; }
+
+/* ===== Stats cards (manager page) ===== */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.stat .number { font-size: 28px; font-weight: bold; }
+.stat .label { color: var(--grey); font-size: 14px; }
+
+/* ===== Bar chart (manager page) ===== */
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 140px; padding-bottom: 22px; }
+.chart .bar { flex: 1; background: var(--green); border-radius: 4px 4px 0 0; position: relative; min-height: 3px; }
+.chart .bar span { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--grey); }
+
+/* ===== Search row ===== */
+.filters { display: flex; gap: 10px; margin-bottom: 14px; }
+
+/* ===== Message popup ===== */
+.message {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+
+/* ===== Login page ===== */
+.login-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.login-side {
+  background: var(--dark-green);
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.login-side h1 { font-size: 36px; margin-bottom: 12px; }
+.login-side p { color: #b9d4c9; max-width: 360px; }
+.login-form-side { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-box { width: 100%; max-width: 380px; }
+.demo-note { font-size: 13px; color: var(--grey); margin-top: 16px; }
+
+/* ===== Small screens ===== */
+@media (max-width: 800px) {
+  .two-columns, .login-page { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .login-side { padding: 30px 24px; }
+}
+
+/* ===== Sign out button inside the navbar (Laravel needs a small form for logout) ===== */
+.navbar form { margin: 0; }
+.navbar form button {
+  width: auto;
+  margin: 0;
+  padding: 6px 12px;
+  background: transparent;
+  color: #d3e6de;
+  font-weight: normal;
+}
+.navbar form button:hover { background: rgba(255, 255, 255, 0.15); color: white; }
